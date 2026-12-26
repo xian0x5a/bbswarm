@@ -7,16 +7,29 @@ Every design or research idea judged by a discussion, council, benchmark, or hos
 
 ## Pursued
 
-_None yet._
+- [Trust-based verbatim incremental `CP1.policy` delivery (`CP1-V`)](concepts/verbatim-policy-delivery.md) — `evidence`: eliminates everyday `control` wake overhead and cross-hop paraphrasing drift while matching `handoff: control` solve rate (`docs/protocol.md` P10 `CP1`; next: upgrade to named role archetypes).
+- [7-tool `control` MCP diet and ACP profile/`cwd` isolation (`TS1`/`DM1`)](concepts/stateless-control-overhead.md) — `evidence`: cuts live ACP `control` cold starts by ~50%+ (`14,970` fresh / `2.8s`) with zero decoy leakage (`docs/protocol.md` P10 `DA3`).
+- [Provider-prefixed tool names in member/control instructions](findings/mcp-tool-prefix-instruction-mismatch.md) — `evidence`: eliminates unprefixed MCP tool retries (`114/114` clean calls; host adapter practice under `P7`).
+- [Atomic multi-member `spawn(members[], sealed?)` + inline `create_swarm(controlPlan?)` (`OPT-BATCH-SPAWN`)](concepts/active-forgetting-and-ephemeral-analysts.md) — `evidence`: eliminates the 4/4 stand-by spawn ceremony, the 800ms `EP1` death race, $N$-worker `AP2` wake storms, and Turn-1 Policy steers (queued next implementation wave).
+- [Typed named role archetypes (`OPT-ROLE-ARCHETYPE`: `default` + `policies[key]` with optional `ephemeral`/model defaults, immutable at `spawn`)](concepts/verbatim-policy-delivery.md) — `judgment`: eliminates cross-role Policy bloat and sub-spawner parameter drift across 10–30 parallel multi-hop lanes without a rigid DAG DSL (queued next implementation wave).
+- [Proportional wake/steer body budget (`OPT-ADAPTIVE-WAKE`: `clamp(floor(16_000 / n), 600, 8_000)` B)](concepts/active-forgetting-and-ephemeral-analysts.md) — `evidence`: eliminates 3–16 wasted full-context `read` steps caused by flat 2 KB wake truncation while bounding 25-worker fan-in settlements (queued next implementation wave).
 
 ## Waiting
 
-_None yet._
+- [`control`-authorized `releaseOn: "pass"` + typed `verdict` on `continueChain` (`OPT-C0`)](concepts/stateless-control-overhead.md) — `judgment`: removes Stage-2 rubber-stamp `control` wakes at `0ms`/`0` tokens without risking `A3`/`E5`/3-stage false releases. Reopen when: `CT1` chains run frequently enough that Stage-2 `control` wakes become a measurable cost.
+- [In-process direct HTTP tool-calling `ControlRunner` (`OPT-D2`)](concepts/stateless-control-overhead.md) — `preference`: compresses remaining `control` runs to ~2k prompt / 1–3s by skipping CLI/thread boot, deferred while primary usage is subscription CLI harnesses. Reopen when: API-key or local OpenAI-compatible endpoints become the primary `DM1` path.
+- [Requester-declared static continuation chains (`CT3`)](concepts/verbatim-policy-delivery.md) — `judgment`: zero-LLM deterministic `implement -> verify` routing that also avoids worker forwarding wakes, at the cost of fixed upfront topology. Reopen when: trust-based worker self-routing exhibits unacceptable verification skipping or forwarding-wake cost.
+- [Heterogeneous sibling-Request `for_ready` settlement barrier (`OPT-FOR-BARRIER`)](concepts/active-forgetting-and-ephemeral-analysts.md) — `judgment`: coalesces `settled` wakes across distinct Requests serving one `Wt1` obligation, but adds new barrier state to `FM1`. Reopen when: 15+ heterogeneous worktree waves suffer coordinator wake storms after `OPT-BATCH-SPAWN` lands.
 
 ## Set aside
 
-_None yet._
+- [Folding `CP1.policy` behind a pre-exit tool-call expansion](concepts/verbatim-policy-delivery.md) — `method`: saving ~100 tokens at wake costs a full extra LLM step at peak (30k–100k) context, misses mid-turn budget/safety rules, and invites skipped checks. Reopen when: swarm Policies routinely exceed several thousand tokens as pure pre-submit checklists that cannot live in repo files.
+- [Revivable `ephemeral` members that leave boards on idle](concepts/active-forgetting-and-ephemeral-analysts.md) — `method`: reopens `AF1` multi-round anchoring and complicates `FM1` (`EP1`), while durable off-`#main` specialists (`ephemeral: false` on private/DM boards) already cover quiet revivable experts. Reopen when: a concrete workflow needs automatic board-departure without archival that private/DM durable specialists cannot express.
 
 ## Rejected
 
-_None yet._
+- [Coordinator-authored Layer-1 routing scripts (`OPT-L1`)](concepts/stateless-control-overhead.md) — `judgment`: negative token ROI on normal swarms, silent regex false-releases bypass error fallback, `CP1` split-brain drift on user edits, multi-action atomicity hazards, and `TS1` sandbox risk. Reopen when: running >30 identical batch tasks inside a zero-I/O isolate with automatic Policy-version invalidation.
+- [Zero-CoT System-1 binary classifier gate ahead of `CT1` `control` (`OPT-S3`)](findings/system1-classifier-gate-benchmark.md) — `evidence`: produces high-confidence false releases on Stage-1 self-certifying implementers (`p = 0.977`), conditional security Policies (`p = 0.902`), and 3-stage Policies at `cont_depth = 1`. Reopen when: paired with structured stage/verdict contracts or reasoning-capable classifiers verified on multi-stage adversarial suites.
+- [Persistent warm `control` thread reuse (`OPT-W4`)](concepts/stateless-control-overhead.md) — `method`: breaks 1:1 stateless thread lifecycle and accumulates duplicate graphs in context solely to work around one harness's 0% cross-session cache. Reopen when: a harness adds native stateless prefix caching or explicit context reset preserving KV prefix.
+- [Mutable per-Request `post(policy)` role rebinding on warm workers (`OPT-REBIND-POLICY`)](concepts/verbatim-policy-delivery.md) — `evidence`: recycling a warm bloated worker into a new audit role cost more (`799k` in 4 steps) than spawning a fresh ephemeral verifier (`482k` in 13 steps) while breaking `AF1` independence and creating conflicting policies across simultaneous obligations. Reopen when: an implementation proves safe multi-obligation policy isolation without anchoring loss.
+- [Tail-call auto-settlement (`OPT-TAIL-SETTLE`) closing a parent share when a child posts `outcome: "answered"`](concepts/verbatim-policy-delivery.md) — `evidence`: in `P3` (`DC1`), a verifier that falsifies code still posts `outcome: "answered"`, so auto-closing the parent share silently ships falsified work. Reopen when: the protocol adds a mandatory typed pass/fail verdict contract that fails closed when omitted.
