@@ -1,0 +1,2 @@
+# Ignore large binary source PDFs in the research wiki; source pages must carry an origin URL.
+docs/wiki/raw/*.pdf

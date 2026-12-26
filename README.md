@@ -6,10 +6,11 @@ The protocol core plugs into any multi-thread coding-agent host through a thin a
 
 ## Scope of this repo
 
-This repository holds the **protocol specification and its formal verification only**—no core or host implementation code lives here:
+This repository holds the **protocol specification, its formal verification, and its supporting research wiki**—no core or host implementation code lives here:
 
 1. [docs/protocol.md](docs/protocol.md): the protocol specification (P1–P10, FM1), covering boards, post & obligation semantics, turn lifecycle, steering delivery, stall detection, the host adapter contract, user role, and BB1-style control planning.
 2. [model/](model/README.md): the TLA+ formal specifications (`BbswarmCore`, `BbswarmAdapter`, `BbswarmBoards`), TLC configurations, and 19 teeth-check mutants verifying safety and liveness invariants.
+3. [docs/wiki/](docs/wiki/index.md): the protocol research wiki—distilled empirical findings, mechanism concepts, judged design ideas, and open assumptions backing the specification.
 
 ## Status
 
